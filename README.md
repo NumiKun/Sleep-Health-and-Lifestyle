@@ -37,7 +37,17 @@ Chronic stress is closely linked to sleep deprivation, occupational workload, an
 
 ## Dataset and Data Quality Findings
 
-The dataset is located at `Dataset/Sleep_health_and_lifestyle_dataset.csv` and contains **374 rows** across **10 columns** with **0 missing values**:
+### Dataset Source
+
+The dataset used in this project originates from the **Sleep Health and Lifestyle Dataset** published on Kaggle:
+
+- **Source URL:** [Sleep Health and Lifestyle Dataset on Kaggle](https://www.kaggle.com/datasets/srisyra02/sleep-health-and-lifestyle-dataset)
+- **Local File:** `Dataset/Sleep_health_and_lifestyle_dataset.csv`
+- **Size and Completeness:** **374 rows**, **10 columns**, and **0 missing values**
+
+The dataset captures sleep habits, daily physical activity, subjective stress levels, occupational demographics, Body Mass Index (BMI) categories, and blood pressure measurements across working adults aged 27 to 59. Note that this specific version of the dataset contains 10 attributes (excluding heart rate, daily step count, and diagnosed sleep disorder labels found in some extended variants), making **Stress Level** a natural primary target for supervised classification.
+
+### Schema Overview
 
 | Column | Type | Description | Range / Categories |
 |---|---|---|---|
@@ -298,4 +308,8 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 If you use, adapt, or redistribute any part of the code, pipeline, or documentation from this repository, you must retain the copyright notice and attribute the original source:
 
 > NumiKun (2026). *Sleep Health and Lifestyle: Stress Level Classification*. GitHub Repository: https://github.com/NumiKun/Sleep-Health-and-Lifestyle
+
+### Dataset Credit
+
+- *Sleep Health and Lifestyle Dataset*, retrieved from Kaggle: https://www.kaggle.com/datasets/srisyra02/sleep-health-and-lifestyle-dataset
 
