@@ -1,7 +1,7 @@
 {
   "model_name": "Stress Level Classifier",
   "selected_algorithm": "Support Vector Machine (Tuned)",
-  "created_at": "2026-12-14T14:22:22",
+  "created_at": "2026-12-14T14:32:27",
   "task": "Multiclass classification (ordinal target binned into three classes)",
   "target": {
     "source_column": "Stress Level",

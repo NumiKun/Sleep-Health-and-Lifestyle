@@ -3,7 +3,7 @@
 ## Overview
 - **Selected algorithm**: Support Vector Machine (Tuned)
 - **Task**: multiclass classification of stress into Low (3-4), Medium (5-6), and High (7-8)
-- **Created**: 2026-12-14T14:22:22
+- **Created**: 2026-12-14T14:32:27
 - **Training data**: Sleep Health and Lifestyle dataset, 374 rows, 109 unique profiles
 
 ## Inputs
