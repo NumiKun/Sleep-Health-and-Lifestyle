@@ -1,0 +1,207 @@
+{
+  "model_name": "Stress Level Classifier",
+  "selected_algorithm": "Support Vector Machine (Tuned)",
+  "created_at": "2026-12-14T14:22:22",
+  "task": "Multiclass classification (ordinal target binned into three classes)",
+  "target": {
+    "source_column": "Stress Level",
+    "bins": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "class_labels": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "class_definition": {
+      "Low": "3-4",
+      "Medium": "5-6",
+      "High": "7-8"
+    }
+  },
+  "class_labels": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "class_index_mapping": {
+    "Low": 0,
+    "Medium": 1,
+    "High": 2
+  },
+  "features": {
+    "numeric": [
+      "age",
+      "sleep_duration",
+      "sleep_quality",
+      "physical_activity",
+      "systolic_bp",
+      "diastolic_bp",
+      "pulse_pressure",
+      "mean_arterial_pressure",
+      "sleep_deficit",
+      "quality_per_hour"
+    ],
+    "categorical": [
+      "gender",
+      "occupation",
+      "bmi_category",
+      "bp_stage"
+    ],
+    "model_input_order": [
+      "age",
+      "sleep_duration",
+      "sleep_quality",
+      "physical_activity",
+      "systolic_bp",
+      "diastolic_bp",
+      "pulse_pressure",
+      "mean_arterial_pressure",
+      "sleep_deficit",
+      "quality_per_hour",
+      "gender",
+      "occupation",
+      "bmi_category",
+      "bp_stage"
+    ],
+    "raw_input_columns": [
+      "Gender",
+      "Age",
+      "Occupation",
+      "Sleep Duration",
+      "Quality of Sleep",
+      "Physical Activity Level",
+      "BMI Category",
+      "Blood Pressure"
+    ]
+  },
+  "dataset": {
+    "source_file": "Dataset\\Sleep_health_and_lifestyle_dataset.csv",
+    "rows": 374,
+    "unique_profiles": 109,
+    "train_rows": 299,
+    "test_rows": 75
+  },
+  "validation": {
+    "strategy": "StratifiedGroupKFold grouped by identical feature profile",
+    "holdout_fraction": 0.2,
+    "cv_folds": 5,
+    "selection_seeds": [
+      7,
+      2024,
+      31415
+    ],
+    "primary_metric": "f1_macro"
+  },
+  "hyperparameters": {
+    "Logistic Regression": {
+      "C": 0.4203541020039587,
+      "class_weight": null
+    },
+    "XGBoost": {
+      "n_estimators": 450,
+      "learning_rate": 0.06183623678592092,
+      "max_depth": 4,
+      "subsample": 0.6024396946720896,
+      "colsample_bytree": 0.5437673072094905,
+      "min_child_weight": 2.401498101728554,
+      "gamma": 3.537632742757035,
+      "reg_lambda": 1.6337344765300277,
+      "reg_alpha": 0.0011538552637920334
+    },
+    "Support Vector Machine": {
+      "C": 2.749497302151374,
+      "gamma": 0.19701174085167117,
+      "class_weight": "balanced"
+    }
+  },
+  "metrics": {
+    "cross_validation": {
+      "cv_f1_macro": 0.9349894801870363,
+      "cv_f1_macro_std_across_seeds": 0.005575574778184421,
+      "cv_balanced_accuracy": 0.9341420048437593,
+      "cv_accuracy": 0.9376271186440678,
+      "cv_roc_auc_ovr": 0.9888412720372436,
+      "cv_log_loss": 0.2033716788423746,
+      "train_f1_macro": 1.0
+    },
+    "hold_out_test": {
+      "accuracy": 0.96,
+      "balanced_accuracy": 0.9623015873015873,
+      "f1_macro": 0.9601539591407878,
+      "f1_weighted": 0.9605888186637933,
+      "mcc": 0.9417117685447327,
+      "quadratic_weighted_kappa": 0.9702026221692491,
+      "roc_auc_ovr_macro": 0.9983532617803718,
+      "log_loss": 0.1079202741485197
+    },
+    "train": {
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "f1_weighted": 1.0,
+      "mcc": 1.0,
+      "quadratic_weighted_kappa": 1.0,
+      "roc_auc_ovr_macro": 1.0,
+      "log_loss": 0.020373091328277113
+    },
+    "leakage_analysis": {
+      "Naive StratifiedKFold": 0.969592414600265,
+      "Grouped StratifiedGroupKFold": 0.9506840553781647
+    }
+  },
+  "top_features_permutation": [
+    {
+      "feature": "pulse_pressure",
+      "importance_mean": 0.16419847438169574
+    },
+    {
+      "feature": "systolic_bp",
+      "importance_mean": 0.14860213562544136
+    },
+    {
+      "feature": "mean_arterial_pressure",
+      "importance_mean": 0.058811738950572234
+    },
+    {
+      "feature": "diastolic_bp",
+      "importance_mean": 0.05403966453589666
+    },
+    {
+      "feature": "sleep_deficit",
+      "importance_mean": 0.019236606031771332
+    },
+    {
+      "feature": "bmi_category",
+      "importance_mean": 0.013231533748250998
+    },
+    {
+      "feature": "sleep_duration",
+      "importance_mean": 0.008029985043662813
+    },
+    {
+      "feature": "age",
+      "importance_mean": 0.00720591071933262
+    }
+  ],
+  "random_state": 42,
+  "library_versions": {
+    "python": "3.14.6",
+    "pandas": "3.0.5",
+    "numpy": "2.5.1",
+    "scipy": "1.18.0",
+    "scikit-learn": "1.9.0",
+    "xgboost": "3.3.0",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "optuna": "4.9.0",
+    "shap": "0.52.0",
+    "matplotlib": "3.11.1",
+    "seaborn": "0.13.2",
+    "joblib": "1.5.3"
+  },
+  "production_model_trained_on": "full dataset (train + hold-out)"
+}

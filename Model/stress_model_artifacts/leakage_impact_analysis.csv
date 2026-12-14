@@ -1,0 +1,3 @@
+validation_strategy,f1_macro_mean,f1_macro_std,accuracy_mean
+Naive StratifiedKFold,0.969592414600265,0.018238377233942654,0.9705585585585587
+Grouped StratifiedGroupKFold,0.9506840553781647,0.02111701978544197,0.9518198198198199
